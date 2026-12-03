@@ -1,6 +1,10 @@
+//usestate - Controlar o estado (o que acontece se os valores mudarem)
+//useEffct - Controlar o ciclo de vida (o que ten que acontercer quando eu abrir a pagina?)
+
 import { useState, useEffect } from "react";
 import "./Home.css";
 import { FilmeCard } from "../components/FilmeCard";
+import { api } from "../services/api";
 
 const GENERO_LABELS = {
   COMEDIA: "Comédia",
@@ -18,21 +22,37 @@ const GENERO_LABELS = {
   MUSICAL: "Musical",
 };
 
-
-  
-
-
 export const Home = () => {
+  const [filmes, setFilmes] = useState([]);
+
+  const carregarFilmes = async () => {
+    setLoading(true);
+    setErro("");
+
+    // try (tentar) / catch (pegar)
+    try {
+      const data = await api.filmes.listar();
+      setFilmes(data);
+    } catch (err) {
+      setErro(`Erro ao carregar catálogo de filmes.`);
+    }
+    finally {
+      setLoading(false)
+    }
+  };
+
+useEffect(
+() => {carregarFilmes()},
+[]
+);
+
+
+  const [loading, setLoading] = useState(true);
+  const [erro, setErro] = useState("");
+
   const [search, setSearch] = useState("");
   const [selectedGenre, setselectedGenre] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
-
-const [filmes, setFilmes] = useState([]);
-useEffect(() => {
-  fetch("/api/filmes")
-  .then((resposta) => resposta.json())
-  .then((dados) => setFilmes(dados));
-}, []);
 
   const featuredMovies = filmes.slice(0, 5);
   const featuredMovie = featuredMovies[activeIndex];
@@ -95,11 +115,13 @@ useEffect(() => {
                 <button
                   key={filme.id}
                   type="button"
-                  className={"featured-dot" + (index === activeIndex ? 'featured-dot--active' : '')}
+                  className={
+                    "featured-dot" +
+                    (index === activeIndex ? "featured-dot--active" : "")
+                  }
                   aria-label={`Mostrar destaque ${filme.titulo}`}
                   onClick={() => setActiveIndex(index)}
-                >
-                </button>
+                ></button>
               ))}
             </div>
           )}
@@ -134,10 +156,17 @@ useEffect(() => {
               ))}
             </select>
 
-{(search !== "" || selectedGenre !== "") && (
-  <button className="btn btn-secundary" onClick={() => {setSearch(""); setselectedGenre("");}}>Limpar</button>
-)}
-
+            {(search !== "" || selectedGenre !== "") && (
+              <button
+                className="btn btn-secundary"
+                onClick={() => {
+                  setSearch("");
+                  setselectedGenre("");
+                }}
+              >
+                Limpar
+              </button>
+            )}
           </div>
         </div>
       </div>

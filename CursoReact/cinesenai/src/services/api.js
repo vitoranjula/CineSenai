@@ -1,3 +1,17 @@
+
+//POST - Enviar Algo (cadastro)
+//PUT - Alterar Algo (ALteracoes Grandes)
+//PATCH - Alterar Algo (Alteracao Parcial)
+//DELETE - Deletar
+
+
+
+
+
+
+//Arquivo que contem as rotas para se comunicar com o backend
+
+//Token pra Login
 const getAuthHeaders = () => {
   const token = localStorage.getItem("token");
 
@@ -72,8 +86,32 @@ export const api = {
     deletar: (id) => request(`/api/sala/${id}`, {method: "DELETE"}),
   },
   sessões: {
-    
-  }
+    //listarPorFilmes e listarPorData          QUERY PARAMETERS
+    listarPorFilme: (filmeId) => request (`/api/sessoes?filmeId=${filmeId}`),
+    listarPorData: (Data) => request (`/api/sessoes?Data${Data}`),
+    liatrAssentos: (id) => request (`/api/sessoes/${id}/assentos`),
+    buscarPorId: (id) => request (`/api/sessoes/${id}`),
+    criar: (sessoes) => request ("/api/sessoes", {method: "POST", body: JSON.stringify(sessoes)}),
+    deletar: (id) => request (`/api/sessoes/${id}`, {method: "DELETE"}),
+  },
+
+avaliacoes: {
+ listar: (filmeId) => request (`/api/filmes/${filmeId}/avaliacoes`),
+ criar: (filmeId, avaliacao) => request (`/api/filmes/${filmeId}/avaliacoes`, {method: "POST", body: JSON.stringify(avaliacao)}),
+},
+
+Admin: {
+  listarReserva: () => request ("/api/admin/reservas"),
+  gerarRelatorio: () => request ("/api/admin/relatorios"),
+  promoverUsuario: (id) => request (`/api/admin/usuarios/${id}/promover`, {method: "PATCH"})
+},
+
+Reservas: {
+  listarMinhas: () => request ("/api/reservas/minhas"),
+  cancelar: (id) => request (`/api/reservas/${id}`, {method: "DELETE"}),
+  criar: (sessaoId, assentosIds) => ('/api/reservas/', {method: "POST", body: JSON.stringify({sessaoId, assentosIds})})
+}
+
 };
 
 
