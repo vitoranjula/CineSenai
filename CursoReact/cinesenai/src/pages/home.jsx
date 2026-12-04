@@ -187,7 +187,17 @@ useEffect(
         {filteredFilmes.length}{" "}
         {filteredFilmes.length === 1 ? "filme" : "filmes"} Em cartaz
       </p>
-      {filteredFilmes.length > 0 ? (
+      {
+      loading ? (
+        <div className="home-loading">Carregando filmes...</div>
+      ) : erro ? (
+        <div className="glass home-empty">
+          <h3 className="home-empty-title">Ops!</h3>
+          <p className="home-empty-text">{erro}</p>
+          <button className="btn btn-primary" onClick={carregarFilmes}>Tentar de novo</button>
+        </div>
+      ) 
+     : filteredFilmes.length > 0 ? (
         <div className="movie-grid">
           {filteredFilmes.map((filme) => (
             <FilmeCard
