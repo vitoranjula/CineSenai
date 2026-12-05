@@ -202,6 +202,7 @@ useEffect(
           {filteredFilmes.map((filme) => (
             <FilmeCard
               key={filme.id}
+              id={filme.id}
               titulo={filme.titulo}
               genero={GENERO_LABELS[filme.genero] || filme.genero}
               duracaoMinutos={filme.duracaoMinutos}
