@@ -66,6 +66,13 @@ export const api = {
       }),
   },
 
+/*pagamentos: {
+evetuarPagamento: () => request ('/api/'),
+cancelarPagamento: () => request ('/api/'),
+}, */
+
+
+
   filmes: {
     listar: () => request('/api/filmes'),
     buscarPorId: (id) => request(`/api/filmes/${id}`),
