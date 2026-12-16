@@ -1,4 +1,4 @@
-// function App() {
+
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Navbar } from "./components/Navbar";
 import { Home } from "./pages/home";
@@ -9,7 +9,11 @@ import { Sessoes } from "./pages/Sessoes";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { ReservaAssentos } from "./pages/ReservaAssentos";
 import { MinhasReservas } from "./pages/MinhasReservas";
-import { AuthProvider } from "./Context/AuthContext";
+import { AuthProvider } from "./context/AuthContext";
+import { Cadastro } from "./pages/Cadastro";
+import { AdminDashboard } from './pages/admin/AdminDashBoard';
+import { AdminFilmes } from './pages/admin/AdminFilmes';
+
 
 function App() {
   return (
@@ -29,14 +33,9 @@ function App() {
               </ProtectedRoute>
             }
           />
-          <Route
-            path="/admin"
-            element={
-              <ProtectedRoute somenteAdmin>
-                <h1 className="container">Em breve</h1>
-              </ProtectedRoute>
-            }
-          />
+          <Route path="/admin" element={
+            <ProtectedRoute somenteAdmin><AdminDashboard /></ProtectedRoute>
+          } />
           <Route
             path="/reservas/nova/:sessaoId"
             element={
@@ -45,6 +44,11 @@ function App() {
               </ProtectedRoute>
             }
           />
+          <Route path="/Cadastro" element={<Cadastro />} />
+
+          <Route path="/admin/filmes" element={
+            <ProtectedRoute somenteAdmin><AdminFilmes /></ProtectedRoute>
+          } />
           <Route path="*" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/Sessoes" element={<Sessoes />} />
