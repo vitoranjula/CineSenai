@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../../services/api';
 import { formatarPreco } from '../../utils/formatar';
-import './admin.css';
+import './Admin.css';
+
 
 export const AdminDashboard = () => {
   const [relatorio, setRelatorio] = useState(null);
@@ -11,7 +12,7 @@ export const AdminDashboard = () => {
     try {
       setRelatorio(await api.admin.gerarRelatorio());
     } catch (err) {
-      console.error(err);
+      console.log(err);
     }
   };
 

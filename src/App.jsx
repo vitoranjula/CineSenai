@@ -13,6 +13,10 @@ import { AuthProvider } from "./context/AuthContext";
 import { Cadastro } from "./pages/Cadastro";
 import { AdminDashboard } from './pages/admin/AdminDashBoard';
 import { AdminFilmes } from './pages/admin/AdminFilmes';
+import { AdminSalas } from './pages/admin/AdminSalas';
+import { AdminSessoes } from './pages/admin/AdminSessoes';
+import  { AdminReservas }from './pages/admin/AdminReservas';
+import{ AdminUsuarios } from './pages/admin/AdminUsuarios';
 
 
 function App() {
@@ -49,6 +53,24 @@ function App() {
           <Route path="/admin/filmes" element={
             <ProtectedRoute somenteAdmin><AdminFilmes /></ProtectedRoute>
           } />
+
+          <Route path="/admin/salas" element={
+            <ProtectedRoute somenteAdmin><AdminSalas /></ProtectedRoute>
+          } />
+
+
+          <Route path="/admin/sessoes" element={
+            <ProtectedRoute somenteAdmin><AdminSessoes /></ProtectedRoute>
+          } />
+          
+
+<Route path="/admin/reservas" element={
+  <ProtectedRoute somenteAdmin><AdminReservas /></ProtectedRoute>
+} />
+
+<Route path="/admin/usuarios" element={
+  <ProtectedRoute somenteAdmin><AdminUsuarios /></ProtectedRoute>
+} />
           <Route path="*" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/Sessoes" element={<Sessoes />} />
