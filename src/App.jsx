@@ -9,7 +9,7 @@ import { Sessoes } from "./pages/Sessoes";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { ReservaAssentos } from "./pages/ReservaAssentos";
 import { MinhasReservas } from "./pages/MinhasReservas";
-import { AuthProvider } from "./Context/AuthContext";
+import { AuthProvider } from "./context/AuthContext";
 
 function App() {
   return (
@@ -19,6 +19,7 @@ function App() {
 
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/Sessoes" element={<Sessoes />} />
           <Route path="/filmes/:id" element={<DetalheFilme />} />
 
           <Route
@@ -47,7 +48,6 @@ function App() {
           />
           <Route path="*" element={<Home />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/Sessoes" element={<Sessoes />} />
         </Routes>
 
         <Rodape />

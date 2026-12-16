@@ -1,7 +1,7 @@
 import "./Navbar.css";
 
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { useAuth } from '../Context/AuthContext';
+import { useAuth } from '../context/AuthContext';
 
 
 export const Navbar = () => {
@@ -29,11 +29,11 @@ export const Navbar = () => {
         </a>
 
         <div className="navbar-links">
-                   {user && <NavLink to="/minhas-reservas" className="nav-link">Minhas Reservas</NavLink>}
+          {user && <NavLink to="/minhas-reservas" className="nav-link">Minhas Reservas</NavLink>}
           {user && user.cargo === 'ADMIN' && <NavLink to="/admin" className="nav-link">Painel Admin</NavLink>}
         </div>
 
-               <div className="navbar-auth">
+        <div className="navbar-auth">
           {user ? (
             <div className="navbar-user-info">
               <div className="navbar-user-badge">

@@ -84,13 +84,6 @@ export const DetalheFilme = () => {
 
 export default DetalheFilme;
 
-
-
-
-
-
-
-
 export const FilmeCard = ({ id, titulo, genero, duracaoMinutos, urlPoster, descricao }) => {
     return (
         <div className="movie-card glass glass-hover">

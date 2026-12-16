@@ -1,13 +1,14 @@
-import { useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
-import { api } from "../services/api";
-import { formatarData, formatarHora, formatarPreco } from "../utils/formatar";
-import { agruparPorFileira } from "../utils/assentos";
-import "./ReservaAssentos.css";
+import { useState, useEffect } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
+import { api } from '../services/api';
+import { formatarData, formatarHora, formatarPreco } from '../utils/formatar';
+import { agruparPorFileira } from '../utils/assentos';
+import './ReservaAssentos.css';
 
 export const ReservaAssentos = () => {
   const { sessaoId } = useParams();
   const navigate = useNavigate();
+
 
   const [sessao, setSessao] = useState(null);
   const [assentos, setAssentos] = useState([]);
@@ -17,7 +18,7 @@ export const ReservaAssentos = () => {
       setSessao(await api.sessoes.buscarPorId(sessaoId));
       setAssentos(await api.sessoes.listarAssentos(sessaoId));
     } catch (err) {
-      console.error(err);
+      console.log(err);
     }
   };
 
@@ -25,39 +26,38 @@ export const ReservaAssentos = () => {
     carregar();
   }, [sessaoId]);
 
-  const [selecionados, setSelecionados] = useState([]); // ids das poltronas marcadas
+  const [selecionados, setSelecionados] = useState([]);   // ids das poltronas marcadas
 
   const clicarAssento = (assento) => {
     if (selecionados.includes(assento.id)) {
-      setSelecionados(selecionados.filter((id) => id !== assento.id)); // desmarca
+      setSelecionados(selecionados.filter((id) => id !== assento.id));   // desmarca
     } else {
-      setSelecionados([...selecionados, assento.id]); // marca
+      setSelecionados([...selecionados, assento.id]);                     // marca
     }
   };
 
   const classeDoAssento = (assento) => {
-    if (!assento.disponivel) return "seat occupied";
-    if (selecionados.includes(assento.id)) return "seat selected";
-    return "seat available";
+    if (!assento.disponivel) return 'seat occupied';
+    if (selecionados.includes(assento.id)) return 'seat selected';
+    return 'seat available';
   };
 
   const reservar = async () => {
     try {
       await api.reservas.criar(sessaoId, selecionados);
-      alert("Reserva realizada! Bom filme.");
-      navigate("/minhas-reservas");
+      console.log('Reserva realizada! Bom filme.');
+      navigate('/minhas-reservas');
     } catch (err) {
-      alert(err.message);
+      console.log(err.message);
     }
   };
+
   if (!sessao) return <p className="container">Carregando...</p>;
 
   const fileiras = agruparPorFileira(assentos);
 
   const total = selecionados.length * sessao.preco;
-  const escolhidos = assentos.filter((assento) =>
-    selecionados.includes(assento.id),
-  );
+  const escolhidos = assentos.filter((assento) => selecionados.includes(assento.id));
 
   return (
     <div className="container">
@@ -68,26 +68,13 @@ export const ReservaAssentos = () => {
         <div className="sessao-info">
           <h2 className="sessao-film-title">{sessao.filme.titulo}</h2>
           <div className="sessao-meta">
-            <span>
-              <strong>Sala:</strong> {sessao.sala.nome}
-            </span>
-            <span>
-              <strong>Data:</strong> {formatarData(sessao.inicio)}
-            </span>
-            <span>
-              <strong>Horário:</strong> {formatarHora(sessao.inicio)}
-            </span>
-            <span>
-              <strong>Ingresso:</strong> {formatarPreco(sessao.preco)}
-            </span>
+            <span><strong>Sala:</strong> {sessao.sala.nome}</span>
+            <span><strong>Data:</strong> {formatarData(sessao.inicio)}</span>
+            <span><strong>Horário:</strong> {formatarHora(sessao.inicio)}</span>
+            <span><strong>Ingresso:</strong> {formatarPreco(sessao.preco)}</span>
           </div>
         </div>
-        <button
-          onClick={() => navigate(-1)}
-          className="btn btn-secondary sessao-back-btn"
-        >
-          Voltar
-        </button>
+        <button onClick={() => navigate(-1)} className="btn btn-secondary sessao-back-btn">Voltar</button>
       </div>
 
       <div className="reserva-layout">
@@ -130,16 +117,10 @@ export const ReservaAssentos = () => {
             <div className="summary-seats-row">
               <span className="summary-label">Poltronas:</span>
               <span className="summary-seats">
-                {escolhidos.length === 0 && (
-                  <span className="summary-no-seats">Nenhuma</span>
-                )}
+                {escolhidos.length === 0 && <span className="summary-no-seats">Nenhuma</span>}
                 {escolhidos.map((assento) => (
-                  <span
-                    key={assento.id}
-                    className="badge badge-primary summary-seat-badge"
-                  >
-                    {assento.fileira}
-                    {assento.numero}
+                  <span key={assento.id} className="badge badge-primary summary-seat-badge">
+                    {assento.fileira}{assento.numero}
                   </span>
                 ))}
               </span>
@@ -151,11 +132,7 @@ export const ReservaAssentos = () => {
             <span className="summary-total-amount">{formatarPreco(total)}</span>
           </div>
 
-          <button
-            onClick={reservar}
-            className="btn btn-primary summary-book-btn"
-            disabled={selecionados.length === 0}
-          >
+          <button onClick={reservar} className="btn btn-primary summary-book-btn" disabled={selecionados.length === 0}>
             Confirmar {selecionados.length} ingresso(s)
           </button>
         </div>
@@ -163,5 +140,3 @@ export const ReservaAssentos = () => {
     </div>
   );
 };
-
-export default ReservaAssentos;
