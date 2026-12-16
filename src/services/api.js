@@ -116,7 +116,7 @@ admin: {
 reservas: {
   listarMinhas: () => request ("/api/reservas/minhas"),
   cancelar: (id) => request (`/api/reservas/${id}`, {method: "DELETE"}),
-  criar: (sessaoId, assentosIds) => ('/api/reservas/', {method: "POST", body: JSON.stringify({sessaoId, assentosIds})})
+  criar: (sessaoId, assentoIds) =>  request ('/api/reservas/', {method: "POST", body: JSON.stringify({sessaoId, assentoIds})})
 }
 
 };

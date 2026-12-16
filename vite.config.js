@@ -7,7 +7,7 @@ export default defineConfig({
     port: 3000,
     proxy: {
       '/api': {
-        target: 'http://localhost:8080', // mock-server; na integração, troque pela URL do back-end
+        target: 'https://cinesenai-api-lucas.azurewebsites.net', // mock-server; na integração, troque pela URL do back-end
         changeOrigin: true,
         secure: false
       }
