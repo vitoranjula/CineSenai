@@ -9,7 +9,7 @@ import { Sessoes } from "./pages/Sessoes";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { ReservaAssentos } from "./pages/ReservaAssentos";
 import { MinhasReservas } from "./pages/MinhasReservas";
-import { AuthProvider } from "./context/AuthContext";
+import { AuthProvider } from "./_context/AuthContext";
 import { Cadastro } from "./pages/Cadastro";
 import { AdminDashboard } from './pages/admin/AdminDashBoard';
 import { AdminFilmes } from './pages/admin/AdminFilmes';

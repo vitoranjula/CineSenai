@@ -2,7 +2,7 @@
 import './Login.css';
 import { useState } from 'react';
 import { api } from '../services/api';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../_context/AuthContext';
 
 
 export const Login = () => {
