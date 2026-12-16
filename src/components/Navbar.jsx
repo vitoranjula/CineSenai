@@ -1,7 +1,7 @@
 import "./Navbar.css";
 
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../_context/AuthContext';
 
 
 export const Navbar = () => {
