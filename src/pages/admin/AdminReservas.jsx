@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { api } from '../../services/api';
 import { formatarData, formatarHora, formatarPreco } from '../../utils/formatar';
-import './admin.css';
+import './Admin.css';
 
 export const AdminReservas = () => {
   const [reservas, setReservas] = useState([]);

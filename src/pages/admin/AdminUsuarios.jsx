@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { api } from '../../services/api';
-import './admin.css';
+import './Admin.css';
 
 export const AdminUsuarios = () => {
   const [usuarioId, setUsuarioId] = useState('');
