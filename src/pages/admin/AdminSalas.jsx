@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { api } from '../../services/api';
-import './admin.css';
+import './Admin.css';
 
 export const AdminSalas = () => {
   const [salas, setSalas] = useState([]);
