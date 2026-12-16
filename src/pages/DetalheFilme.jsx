@@ -6,7 +6,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { api } from '../services/api';
 import './DetalheFilme.css';
 import { Estrelas } from '../components/Estrelas';
-import { useAuth } from '../_context/AuthContext';
+import { useAuth } from '../context/AuthContext';
 
 const GENERO_LABELS = {
   COMEDIA: "Comédia",

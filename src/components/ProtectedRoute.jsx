@@ -1,5 +1,5 @@
 import { Navigate } from 'react-router-dom';
-import { useAuth } from '../_context/AuthContext';
+import { useAuth } from '../context/AuthContext';
 
 export const ProtectedRoute = ({ children, somenteAdmin }) => {
   const { user } = useAuth();
